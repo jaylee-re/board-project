@@ -8,20 +8,21 @@ import Button from '../components/button.jsx';
 const Wrapper=styled.div`
     padding:16px;
     width:100vw;
-    min-height:100vh;
+    height: 100vh;
     display:flex;
     flex-direction:column;
-    align-items:center;
+
     justify-content:center;
-    
+    align-items:center;
+    border: 1px solid black;
 `;
 
 const Container=styled.div`
     width:calc(100%-32px)
-    max-width:100vw;
-    
+    max-width:100px;
+    justify-align: center;
     :not(:last-child) {
-    margin-bottom:16px;
+    margin-bottom:20px;
     }
     
 `;
@@ -60,8 +61,10 @@ function PostMain() {
     }, []);
 
     return (
-        <Wrapper>
-            <Container>
+        
+        <Wrapper id='8'>
+            <h2>Home</h2>
+            <Container id='9'>
                 <PostList
                     posts={posts} 
                      
@@ -69,15 +72,16 @@ function PostMain() {
                         navigate(`/posts/${post._id}`);
                     }}
                 />
-            </Container>
-            <br />
-            <Button
-                    title="작성하기"
+                <br />
+                <Button
+                    title="추가"
                     
                     onClick={()=>{
                         navigate("/posts/write");
                     }}
                 />
+            </Container>
+            
         </Wrapper>
     );
 }

@@ -6,9 +6,8 @@ import PostEdit from './pages/postedit';
 
 function App() {
   return (
-    <div>
-      <header style={{ padding: '10px', textAlign: 'center' }}>Board Project</header>
-      
+    <span>
+      <header style={{ padding: '10px', textAlign: 'center' }}>Items</header>
       <main>
         <Routes>
             <Route path='/' element={<PostMain/>} />
@@ -17,7 +16,7 @@ function App() {
             <Route path="/post/:postId/edit" element={<PostEdit />} />
         </Routes>
       </main>
-    </div>
+    </span>
   );
 }
 export default App;

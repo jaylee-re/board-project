@@ -8,7 +8,7 @@ import TextInput from "../components/textinput";
 const Wrapper=styled.div`
     padding:16px;
     width:100vw;
-    min-height:100vh;
+    min-height:100px;
     display:flex;
     flex-direction:column;
     align-items:center;
@@ -18,8 +18,7 @@ const Wrapper=styled.div`
 
 const Container=styled.div`
     width:calc(100%-32px)
-    max-width:100vw;
-    
+        
     :not(:last-child) {
     margin-bottom:16px;
     }
@@ -64,17 +63,18 @@ function PostEdit () {
 
     return (
         <Wrapper>
-            <Container>
-                <Button
+            <Button
                     title="Home"
                     onClick={()=> {
                         navigate("/");
                     }}
                 />
                 <br />
+            <Container>
+                
                 <input 
                     type="text" 
-                    size={30}
+                    style={{height:30, width:'400px'}}
                     value={editedtitle}
                     onChange={(event)=>{
                         setEditedTitle(event.target.value);
@@ -83,18 +83,19 @@ function PostEdit () {
                     
                 <br />
                 <TextInput
-                    
+                    style={{height:'480px', width:'400px'}}
                     value={editedcontent}
                     onChange={(event)=>{ //타이핑 할 때마다 상태변수 업데이트
                         setEditedContent(event.target.value);
                     }}
                 />
-                <br />
+                
+            </Container>
+            <br />
                 <Button
                     title="수정하기"
                     onClick={editPost}
                 />
-            </Container>
         </Wrapper>
     );
 }

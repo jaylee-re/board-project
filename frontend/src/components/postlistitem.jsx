@@ -1,32 +1,33 @@
 import React from "react";
 import styled from "styled-components";
 
-
 const Wrapper = styled.div`
-    width : calc(100%-32px);
-    padding : 30px;
+
+    padding: 20px 20px 20px 20px;
     display : flex;
-    flex-direction : row;
-    align-items : stretch;
-    justify-content : center;
-    border : 1px solid transparent;
-    border-radius: 20px;
+
+
+    background-color: grey;
     cursor:pointer;
-    background: ivory;
     
+    color: white;
+    font-size:16px;
 `;
 
+
 const TitleText = styled.p`
-    font-size:20px;
-    font-weight:500;
+    font-size:16px;
+    font-weight: bold;
+    text-align: left;
+   
 `;
 
 function PostListItem(props){
     const {post, onClick} = props;
 
     return (
-        <Wrapper onClick={onClick}>
-            <TitleText>{post.title}</TitleText>
+        <Wrapper id='1' onClick={onClick}>
+            <TitleText id='2'>{post.title}</TitleText>
         </Wrapper>
     );
 }

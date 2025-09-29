@@ -8,7 +8,7 @@ import TextInput from "../components/textinput";
 const Wrapper=styled.div`
     padding:16px;
     width:100vw;
-    min-height:100vh;
+    min-height:100px;
     display:flex;
     flex-direction:column;
     align-items:center;
@@ -16,8 +16,9 @@ const Wrapper=styled.div`
 `;
 
 const Container=styled.div`
-    width:calc(100%-32px)
-    max-width:100vw;
+    width:calc(100%-32px);
+
+    min-width:20vw;
     
     :not(:last-child) {
     margin-bottom:16px;
@@ -51,12 +52,19 @@ function PostWrite() {
     
 
     return (
-        <Wrapper>
-            <Container>
+        <Wrapper id='6'>
+            <Button
+                    title="Home"
+                    onClick={()=> {
+                        navigate("/");
+                    }}
+                />
+                <br />
+            <Container id='7'>
                 <input 
                     type="text" 
                     placeholder="제목" 
-                    height={28}
+                    style={{height:30, width:'400px'}}
                     value={title}
                     onChange={(event)=>{
                         setTitle(event.target.value);
@@ -65,19 +73,19 @@ function PostWrite() {
                     
                 <br />
                 <TextInput
-                    placeholder='제목' 
-                    height={480}
+
+                    style={{height:'480px', width:'400px'}}
                     value={content}
                     onChange={(event)=>{ //타이핑 할 때마다 상태변수 업데이트
                         setContent(event.target.value);
                     }}
                 />
-
-                <Button
-                    title="글 작성하기"
-                    onClick={writePost}
-                />
             </Container>
+            <br />
+            <Button
+                title="글 작성하기"
+                onClick={writePost}
+            />
         </Wrapper>
     );
 }

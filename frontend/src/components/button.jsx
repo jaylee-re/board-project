@@ -3,9 +3,12 @@ import styled from "styled-components";
 
 const StyledButton=styled.button`
 padding:8px 16px;
-font-size:14px;
-border-width:1px;
-border-radius: 8px;
+margin-right: 10px;
+font-size:16px;
+font-weight: bold
+
+border-width:2px;
+border : 1px solid black;
 cursor:pointer;
 `;
 
