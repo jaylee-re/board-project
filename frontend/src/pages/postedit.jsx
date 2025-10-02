@@ -1,29 +1,8 @@
 import React, {useState, useEffect} from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import styled from "styled-components";
 import {updatePost, getPostById} from '../api'; 
 import Button from "../components/button";
-import TextInput from "../components/textinput";
-
-const Wrapper=styled.div`
-    padding:16px;
-    width:100vw;
-    min-height:100px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    
-`;
-
-const Container=styled.div`
-    width:calc(100%-32px)
-        
-    :not(:last-child) {
-    margin-bottom:16px;
-    }
-    
-`;
+import "../styles/layout.css";
 
 
 function PostEdit () {
@@ -62,41 +41,65 @@ function PostEdit () {
     
 
     return (
-        <Wrapper>
-            <Button
-                    title="Home"
-                    onClick={()=> {
-                        navigate("/");
-                    }}
-                />
-                <br />
-            <Container>
-                
-                <input 
-                    type="text" 
-                    style={{height:30, width:'400px'}}
-                    value={editedtitle}
-                    onChange={(event)=>{
-                        setEditedTitle(event.target.value);
-                    }}
-                />
+        <div className="box">
+            <div className="wrapper" id='edit wrapper'>
+                <div className="head" 
+                    style={{
+                        display:'flex',
+                        alignItems:'center',
+                        width:'500px',
+                        padding:'0px 20px'
                     
-                <br />
-                <TextInput
-                    style={{height:'480px', width:'400px'}}
-                    value={editedcontent}
-                    onChange={(event)=>{ //타이핑 할 때마다 상태변수 업데이트
-                        setEditedContent(event.target.value);
-                    }}
-                />
+                    }} >
+                    <div >
+                        <Button
+                            title="Back"
+                            style={{flex:1}}
+                            onClick={()=> {
+                                navigate(`/posts/${postId}`);
+                            }}
+                        />
+                    </div>
+                    <div style={{flex:1}}></div>
+                        
+                    <div style={{flex:3}}>1:1문의하기</div>
+                </div>
                 
-            </Container>
-            <br />
-                <Button
-                    title="수정하기"
-                    onClick={editPost}
-                />
-        </Wrapper>
+                <br />  
+                <div className="container" id='edit container'>
+                    
+                    <input 
+                        type="text" 
+                        style={{height:'8%', width:'100%', border:'1px solid black',marginBottom:'1%', borderRadius:'2px', padding:'5px'}}
+                        value={editedtitle}
+                        onChange={(event)=>{
+                            setEditedTitle(event.target.value);
+                        }}
+                    />
+                        
+                    <br />
+                    <textarea
+                        style={{height:'90%', width:'100%', border:'1px solid black',borderRadius:'2px', padding:'5px'}}
+                        value={editedcontent}
+                        onChange={(event)=>{ //타이핑 할 때마다 상태변수 업데이트
+                            setEditedContent(event.target.value);
+                        }}
+                    />
+                </div>
+                <br />
+                <div> 
+                    <Button
+                        title="수정하기"
+                        onClick={editPost}
+                    />
+                </div>
+            </div>
+        </div>
+                
+                
+            
+        
+        
     );
 }
 

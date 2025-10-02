@@ -8,9 +8,9 @@ const StyledTextarea=styled.textarea`
 `;
 
 function TextInput(props) {
-    const { value, onChange, style} =props;
+    const { value, onChange, style, placeholder} =props;
     
-    return <StyledTextarea  value={value} onChange={onChange} style={style} />;
+    return <StyledTextarea  value={value} onChange={onChange} style={style} placeholder={placeholder}/>;
 }
 
 export default TextInput;

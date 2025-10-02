@@ -3,23 +3,24 @@ import styled from "styled-components";
 
 const Wrapper = styled.div`
 
-    padding: 20px 20px 20px 20px;
+    padding: 10px;
     display : flex;
 
 
-    background-color: grey;
+    background-color: white;
     cursor:pointer;
     
-    color: white;
+    color: black;
     font-size:16px;
 `;
 
 
-const TitleText = styled.p`
-    font-size:16px;
-    font-weight: bold;
-    text-align: left;
+
+
+const TT =styled.td`
    
+    border:1px solid black;
+    
 `;
 
 function PostListItem(props){
@@ -27,7 +28,11 @@ function PostListItem(props){
 
     return (
         <Wrapper id='1' onClick={onClick}>
-            <TitleText id='2'>{post.title}</TitleText>
+            <li>
+                {post.title}  
+            </li>
+            
+            
         </Wrapper>
     );
 }

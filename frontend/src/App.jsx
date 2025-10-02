@@ -3,20 +3,25 @@ import PostMain from './pages/postmain';
 import PostWrite from './pages/postwrite'; 
 import PostId from './pages/postid';
 import PostEdit from './pages/postedit';
+import Header from './components/header';
+import Login from './pages/login';
+
 
 function App() {
   return (
-    <span>
-      <header style={{ padding: '10px', textAlign: 'center' }}>Items</header>
-      <main>
-        <Routes>
-            <Route path='/' element={<PostMain/>} />
-            <Route path='/posts/write' element={<PostWrite />} />
-            <Route path="/posts/:postId" element={<PostId />} />
-            <Route path="/post/:postId/edit" element={<PostEdit />} />
-        </Routes>
-      </main>
-    </span>
+    <div>
+      <Header></Header>
+        
+        <main>
+          <Routes>
+              <Route path='/login' element={<Login/>} />
+              <Route path='/' element={<PostMain/>} />
+              <Route path='/posts/write' element={<PostWrite />} />
+              <Route path="/posts/:postId" element={<PostId />} />
+              <Route path="/posts/:postId/edit" element={<PostEdit />} />
+          </Routes>
+        </main>
+    </div>
   );
 }
 export default App;

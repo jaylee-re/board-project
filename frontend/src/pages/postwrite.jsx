@@ -1,29 +1,9 @@
 import React, {useState} from "react";
 import { useNavigate } from "react-router-dom";
-import styled from "styled-components";
 import {createPost} from '../api'; 
 import Button from "../components/button";
-import TextInput from "../components/textinput";
+import "../styles/layout.css";
 
-const Wrapper=styled.div`
-    padding:16px;
-    width:100vw;
-    min-height:100px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-`;
-
-const Container=styled.div`
-    width:calc(100%-32px);
-
-    min-width:20vw;
-    
-    :not(:last-child) {
-    margin-bottom:16px;
-    }
-`;
 
 function PostWrite() {
     const navigate = useNavigate();
@@ -52,19 +32,37 @@ function PostWrite() {
     
 
     return (
-        <Wrapper id='6'>
-            <Button
-                    title="Home"
-                    onClick={()=> {
-                        navigate("/");
-                    }}
-                />
-                <br />
-            <Container id='7'>
+    <div className="box">
+
+        <div className="wrapper" id='writewrapper'>
+            
+            <div className="head" 
+            style={{
+                display:'flex',
+                alignItems:'center',
+                width:'500px',
+                padding:'0px 20px'
+               
+            }} >
+                <div >
+                    <Button
+                        title="Home"
+                        style={{flex:1}}
+                        onClick={()=> {
+                            navigate("/");
+                        }}
+                    />
+                </div>
+                <div style={{flex:1}}></div>
+                    
+                <div style={{flex:3}}>1:1문의하기</div>
+            </div>
+            <br />
+            <div className="container" id='write_container'>
                 <input 
                     type="text" 
+                    style={{height:'8%', width:'100%', border:'1px solid black',marginBottom:'1%', borderRadius:'2px', padding:'5px'}}
                     placeholder="제목" 
-                    style={{height:30, width:'400px'}}
                     value={title}
                     onChange={(event)=>{
                         setTitle(event.target.value);
@@ -72,21 +70,25 @@ function PostWrite() {
                 />
                     
                 <br />
-                <TextInput
-
-                    style={{height:'480px', width:'400px'}}
+                <textarea
                     value={content}
+                    style={{height:'90%', width:'100%', border:'1px solid black',borderRadius:'2px', padding:'5px'}}
+                    placeholder="문의 사항을 입력하세요" 
                     onChange={(event)=>{ //타이핑 할 때마다 상태변수 업데이트
                         setContent(event.target.value);
                     }}
                 />
-            </Container>
+            </div>
             <br />
-            <Button
+            <div>
+                <Button
                 title="글 작성하기"
                 onClick={writePost}
-            />
-        </Wrapper>
+                />
+            </div>
+            
+        </div>
+    </div>
     );
 }
 

@@ -1,31 +1,10 @@
 import React, {useState, useEffect} from 'react'
 import { useParams, useNavigate } from 'react-router-dom';
-import styled from "styled-components";
-import { getPostById, updatePost, deletePost} from '../api'; 
+import { getPostById,  deletePost} from '../api'; 
 import Button from '../components/button';
+import "../styles/layout.css";
 
-const Wrapper=styled.div`
-    padding: 50px 50px;
-    width: 100vw;
-    heigh: 100vh;
-    display:flex;
-    flex-direction:column;
-    align-items:strech;
-    justify-content:center;
-    border: 1px solid black;
-    
-`;
 
-const Container=styled.div`
-    width:width:calc(100%-32px);
-    height: 70vh;
-    padding: 20px 50px;
-    :not(:last-child) {
-    margin-bottom:16px;
-    }
- 
-    
-`;
 function PostId() {
     const navigate=useNavigate();
     const params = useParams(); 
@@ -39,7 +18,7 @@ function PostId() {
     }
 
     const handleUpdate = async () => {
-        navigate(`/post/${postId}/edit`);
+        navigate(`/posts/${postId}/edit`);
 
     }
 
@@ -60,28 +39,50 @@ function PostId() {
     }
 
     return(
-        <Wrapper id='4'>
-            <Button
-                    title="Home"
-                    onClick={()=> {
-                        navigate("/");
-                    }}
-                />
-            <Container id='5'>
-                <div>
-                    <p>{post.title}</p>
-                    <hr />
-                    <p>{post.content}</p>
+        <div className="box">
+                    
+            <div className="wrapper" id='post wrapper'>
+                <div className="head" 
+                    style={{
+                        display:'flex',
+                        alignItems:'center',
+                        width:'500px',
+                        padding:'0px 20px'
+                    
+                    }} >
+                    <div >
+                        <Button
+                            title="Home"
+                            style={{flex:1}}
+                            onClick={()=> {
+                                navigate("/");
+                            }}
+                        />
+                    </div>
+                    <div style={{flex:1}}></div>
+                        
+                    <div style={{flex:3}}>1:1 문의내용</div>
                 </div>
-            </Container>
-            <br />
-            <div>
-                <Button title = "수정" onClick={handleUpdate}></Button> 
-                
-                <Button title = "삭제" onClick={handleDelete}></Button>
-            </div>
+                <br />
+                <div className='container' id='post container'>
+                    <div>
+                        <div style={{margin:'10px 0px'}}>{post.title}</div>
+                        
+                        <hr />
+                        
+                        <div style={{margin:'10px 0px'}}>{post.content}</div>
+                    </div>
+                </div>
+                <br />
+                <div style={{display:'flex', flexDirection:'row',justifyContent:'center'}}>
+                    <Button title = "수정" onClick={handleUpdate} />
+                    
+                    <Button title = "삭제" onClick={handleDelete} />
+                </div>
              
-        </Wrapper>
+            </div>
+        </div>
+        
     )
 }
 
