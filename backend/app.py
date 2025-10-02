@@ -4,7 +4,7 @@ from pymongo import MongoClient
 from bson.objectid import ObjectId
 from bson.errors import InvalidId
 import datetime 
-
+import pytz
 
 app = Flask(__name__)
 # 프론트 백 주소 다르므로 CORS 허용
@@ -14,6 +14,11 @@ CORS(app)
 client = MongoClient('mongodb://localhost:27017/') 
 db = client['board_db']
 posts_collection = db['board'] 
+KST = pytz.timezone('Asia/Seoul') 
+kst_time_aware = datetime.datetime.now(KST)
+# KST 시간을 UTC로 변환하고, 시간대 정보(tzinfo)를 제거합니다.
+# KST 16:00 -> UTC 07:00 (tzinfo=None)이 됩니다.
+utc_time_naive = kst_time_aware.astimezone(pytz.utc).replace(tzinfo=None)
 
 @app.route('/api/posts', methods=['GET']) #모든 포스트 /posts 에서  read
 def get_posts():
@@ -64,7 +69,7 @@ def add_post():
         'content': request.json['content'],#필수
         'author': request.json.get('author', 'Unknown'), #없으면 기본값사용/None
         'views': 0, 
-        'created_at': datetime.datetime.now()
+        'created_at': utc_time_naive
     }
     # db에 새 포스트 insert
     result = posts_collection.insert_one(new_post)
@@ -90,7 +95,7 @@ def update_post(post_id):
         'content': request.json.get('content'),
         'author': request.json.get('author', 'Unknown'),
         'views': 0, 
-        'created_at': datetime.datetime.now()
+        'created_at': utc_time_naive
     }
 
     result = posts_collection.update_one(

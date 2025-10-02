@@ -9,8 +9,8 @@ function PostList(props){ //post를 postlistitem에 props형태로 전달
     const {posts=[], onClickItem}=props;
 
     const columns = [
-        { field: 'title', headerName: '제목', width: '300'},
-        { field: 'created_at', headerName: '작성일', width:'30',
+        { field: 'title', headerName: '제목', width: '240'},
+        { field: 'created_at', headerName: '작성일', width:'100',
             renderCell: (params) => {
                 
             const date = new Date(params.value);
