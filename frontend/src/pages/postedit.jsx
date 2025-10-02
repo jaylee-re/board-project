@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import {updatePost, getPostById} from '../api'; 
 import Button from "../components/button";
 import "../styles/layout.css";
-
+import Posthead from "../components/posthead";
 
 function PostEdit () {
 
@@ -43,27 +43,8 @@ function PostEdit () {
     return (
         <div className="box">
             <div className="wrapper" id='edit wrapper'>
-                <div className="head" 
-                    style={{
-                        display:'flex',
-                        alignItems:'center',
-                        width:'500px',
-                        padding:'0px 20px'
-                    
-                    }} >
-                    <div >
-                        <Button
-                            title="Back"
-                            style={{flex:1}}
-                            onClick={()=> {
-                                navigate(`/posts/${postId}`);
-                            }}
-                        />
-                    </div>
-                    <div style={{flex:1}}></div>
-                        
-                    <div style={{flex:3}}>1:1문의하기</div>
-                </div>
+                <Posthead  targetUrl={`/posts/${postId}`} title='1:1 문의하기' ></Posthead>
+            
                 
                 <br />  
                 <div className="container" id='edit container'>

@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import {createPost} from '../api'; 
 import Button from "../components/button";
 import "../styles/layout.css";
-
+import Back from "../assets/back logo.png";
+import Posthead from "../components/posthead";
 
 function PostWrite() {
     const navigate = useNavigate();
@@ -35,28 +36,9 @@ function PostWrite() {
     <div className="box">
 
         <div className="wrapper" id='writewrapper'>
+            <Posthead targetUrl={'/'} title='1:1 문의하기'></Posthead>
             
-            <div className="head" 
-            style={{
-                display:'flex',
-                alignItems:'center',
-                width:'500px',
-                padding:'0px 20px'
-               
-            }} >
-                <div >
-                    <Button
-                        title="Home"
-                        style={{flex:1}}
-                        onClick={()=> {
-                            navigate("/");
-                        }}
-                    />
-                </div>
-                <div style={{flex:1}}></div>
-                    
-                <div style={{flex:3}}>1:1문의하기</div>
-            </div>
+            
             <br />
             <div className="container" id='write_container'>
                 <input 

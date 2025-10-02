@@ -27,14 +27,27 @@ function PostListItem(props){
     const {post, onClick} = props;
 
     return (
-        <Wrapper id='1' onClick={onClick}>
+        <Wrapper id='1' onClick={onClick}  style={{backgroundColor:'whitesmoke'}}>
             <li>
-                {post.title}  
+                {post.title} 
             </li>
             
             
         </Wrapper>
     );
 }
-
+{/* <div id="list content" style={{backgroundColor:'whitesmoke'}}>
+                {(posts||[]).map((post)=> {
+                return (
+                                       
+                    <PostListItem 
+                        key={post.id}
+                        post={post}
+                        onClick={()=>{
+                            onClickItem(post);
+                        }}
+                    />
+                );
+            })}
+            </div> */}
 export default PostListItem;

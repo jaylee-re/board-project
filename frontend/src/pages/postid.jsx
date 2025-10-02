@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { getPostById,  deletePost} from '../api'; 
 import Button from '../components/button';
 import "../styles/layout.css";
-
+import Posthead from '../components/posthead';
 
 function PostId() {
     const navigate=useNavigate();
@@ -42,27 +42,9 @@ function PostId() {
         <div className="box">
                     
             <div className="wrapper" id='post wrapper'>
-                <div className="head" 
-                    style={{
-                        display:'flex',
-                        alignItems:'center',
-                        width:'500px',
-                        padding:'0px 20px'
-                    
-                    }} >
-                    <div >
-                        <Button
-                            title="Home"
-                            style={{flex:1}}
-                            onClick={()=> {
-                                navigate("/");
-                            }}
-                        />
-                    </div>
-                    <div style={{flex:1}}></div>
-                        
-                    <div style={{flex:3}}>1:1 문의내용</div>
-                </div>
+                <Posthead  targetUrl={'/'} title='1:1 문의 내용' ></Posthead>
+                
+
                 <br />
                 <div className='container' id='post container'>
                     <div>

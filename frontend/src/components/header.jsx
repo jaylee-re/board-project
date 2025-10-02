@@ -8,10 +8,11 @@ const Header=() => {
     const navigate=useNavigate();
     return (
         <header style={{
-            height:'100px',
+            height:'8vh',
             display: "flex",
             alignItems: "center",
-            justifyContent: "space-between"}}>
+            justifyContent: "space-between",
+            backgroundColor:"whitesmoke"}}>
 
             <div
             style={{display:'flex'}}>

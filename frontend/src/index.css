@@ -32,10 +32,10 @@ a:hover {
 
 main {
   display: flex;
-  height: 100vh;
+  height: 84vh;
   justify-content: center;
   align-items: center;
-  background-color: whitesmoke;
+  background-color: white;
 }
    
 

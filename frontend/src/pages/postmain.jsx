@@ -4,8 +4,7 @@ import {getPosts} from '../api.js';
 import PostList from "../components/postlist.jsx"
 import Button from '../components/button.jsx';
 import "../styles/layout.css";
-
-
+import Posthead from '../components/posthead.jsx';
 
 function PostMain() {
     const navigate=useNavigate()
@@ -20,36 +19,18 @@ function PostMain() {
     useEffect(() => {
     fetchPosts(); //컴포넌트 마운트 시 호출
     }, []);
-
+//Posthead({targetUrl, onHandleClick, hideButton=false, imgSrc=Back, title}
     return (
     <div className="box">
         <div className='wrapper' id='main wrapper'>
-            <div className="head" 
-            style={{
-                display:'flex',
-                alignItems:'center',
-                width:'500px',
-                padding:'0px 20px'
-               
-            }} >
-                <div >
-                    <Button
-                        title="Home"
-                        style={{flex:1}}
-                        onClick={()=> {
-                            navigate("/");
-                        }}
-                    />
-                </div>
-                <div style={{flex:1}}></div>
-                    
-                <div style={{flex:3}}>1:1문의 목록</div>
-            </div>
+            <Posthead hideButton={true} title='1:1 문의 목록' ></Posthead>
+                        
+
             <br />
             <div className='container' id='main container'>
                 <PostList
                     posts={posts} //Postlist에 props로 데이터 넘김
-                    
+                    style={{ height: '100%', width: '100%' }}
                     onClickItem={(post)=>{
                         navigate(`/posts/${post._id}`); //전달받은 props를 함수의 매개변수로 받아서 사용
                     }}

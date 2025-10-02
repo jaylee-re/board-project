@@ -5,11 +5,12 @@ import PostId from './pages/postid';
 import PostEdit from './pages/postedit';
 import Header from './components/header';
 import Login from './pages/login';
-
+import Footer from './components/footer';
 
 function App() {
   return (
     <div>
+      
       <Header></Header>
         
         <main>
@@ -21,6 +22,8 @@ function App() {
               <Route path="/posts/:postId/edit" element={<PostEdit />} />
           </Routes>
         </main>
+
+      <Footer></Footer>
     </div>
   );
 }
