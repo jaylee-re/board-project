@@ -6,14 +6,15 @@ padding:8px 16px;
 margin-right: 10px;
 font-size:16px;
 font-weight: bold;
-background-color: whitesmoke;
+background-color: #00b4d8;
 border-width:2px;
-border : 1px solid black;
+border : 1px solid white;
+color : white;
 cursor:pointer;
 `;
 
 function Button(props) {
-    const{title, onClick} = props;
+    const{title, onClick, color} = props;
 
     return (
         <StyledButton onClick={onClick}>

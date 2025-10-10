@@ -10,15 +10,14 @@ function PostList(props){ //post를 postlistitem에 props형태로 전달
 
     const columns = [
         { field: 'title', headerName: '제목', width: '240'},
-        { field: 'created_at', headerName: '작성일', width:'100',
+        { field: 'created_at', headerName: '작성일', width:'150',
             renderCell: (params) => {
                 
             const date = new Date(params.value);
-            console.log(new Date(params.value))
+            console.log(date)
             // 한국식 날짜와 시간으로 포맷 (예: 2023. 10. 25. 오후 12:00)
             return date.toLocaleString('ko-KR', { 
                 timeZone: 'Asia/Seoul',
-                year: '2-digit', 
                 month: '2-digit', 
                 day: '2-digit' , 
                 hour: '2-digit', 
@@ -43,7 +42,7 @@ function PostList(props){ //post를 postlistitem에 props형태로 전달
                     getRowId={(row) => row._id} // 각 row의 고유 ID 설정
                     initialState={{
                     pagination: {
-                        paginationModel: { pageSize: 7 } 
+                        paginationModel: { pageSize: 10 } 
                         
                     },
     }}

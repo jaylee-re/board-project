@@ -6,14 +6,18 @@ import PostEdit from './pages/postedit';
 import Header from './components/header';
 import Login from './pages/login';
 import Footer from './components/footer';
+import { GoogleOAuthProvider } from "@react-oauth/google";
 
 function App() {
   return (
     <div>
       
       <Header></Header>
-        
+      
         <main>
+          {/* <GoogleOAuthProvider clientId="YOUR_GOOGLE_CLIENT_ID">
+            <Login />
+          </GoogleOAuthProvider> */}
           <Routes>
               <Route path='/login' element={<Login/>} />
               <Route path='/' element={<PostMain/>} />

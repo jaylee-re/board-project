@@ -1,13 +1,18 @@
 const Footer=()=>{
+    const currentYear = new Date().getFullYear();
     return (
         
 <footer 
-style={{height:'8vh', backgroundColor:'whitesmoke', padding:'20px', display:'flex', alignItems:'flex-end', justifyContent:'flex-start' }}>
-    회사명 : 코드하우스
-    <br />
-    전화번호 : 055-213-0000
-    <br />
-    이메일 : codehows@codehows.com
+style={{
+    height:'8vh', 
+    backgroundColor:'whitesmoke',
+    padding:'20px',
+    display:'flex', 
+    alignItems:'center', 
+    justifyContent:'center', 
+    fontSize:'12px' }}>
+    <div style={{fontSize:'16px'}}>fax : 055-213-0000  | e-mail : codehows@codehows.com  |  © {currentYear} Codehows. All rights reserved.</div>
+   
 </footer>
     );
 }

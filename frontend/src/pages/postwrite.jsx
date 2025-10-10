@@ -64,7 +64,7 @@ function PostWrite() {
             <br />
             <div>
                 <Button
-                title="글 작성하기"
+                title="작성하기"
                 onClick={writePost}
                 />
             </div>

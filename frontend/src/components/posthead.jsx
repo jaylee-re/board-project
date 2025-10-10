@@ -1,4 +1,3 @@
-import React from 'react'
 import { useNavigate } from 'react-router-dom';
 import "../styles/layout.css";
 import Back from "../assets/back logo.png";
@@ -25,8 +24,8 @@ function Posthead({targetUrl, onHandleClick, hideButton=false, imgSrc=Back, titl
                 flexDirection:'row',
                 alignItems:'center',
                 
-                width:'500px',
-                padding:'0px 20px'
+                width:'100%',
+                
             
             }} >
             <div className='logoposition' style={{display:'flex',justifyContent:'flex-start'}}>
@@ -42,7 +41,7 @@ function Posthead({targetUrl, onHandleClick, hideButton=false, imgSrc=Back, titl
             
                 
             <div className='posttitle'
-            style={{display:'flex',justifyContent:'center',margin: '0 auto'}}>{title}
+            style={{display:'flex',justifyContent:'center',margin: '0 auto',fontSize:'25px',color:'#00b4d8',fontWeight:'bold'}}>{title}
             </div>
 
             <div className='emptylogo'

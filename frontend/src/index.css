@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: pretendard, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -35,7 +35,7 @@ main {
   height: 84vh;
   justify-content: center;
   align-items: center;
-  background-color: white;
+  background-color: whitesmoke;
 }
    
 
@@ -57,7 +57,7 @@ button {
   transition: border-color 0.25s;
 }
 button:hover {
-  background-color: grey;
+  background-color: lightgrey;
 }
 button:focus,
 button:focus-visible {

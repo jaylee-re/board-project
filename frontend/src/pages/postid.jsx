@@ -42,7 +42,7 @@ function PostId() {
         <div className="box">
                     
             <div className="wrapper" id='post wrapper'>
-                <Posthead  targetUrl={'/'} title='1:1 문의 내용' ></Posthead>
+                <Posthead  targetUrl={'/'} title='1:1 문의내용' ></Posthead>
                 
 
                 <br />
