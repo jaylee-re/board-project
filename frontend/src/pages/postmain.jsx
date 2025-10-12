@@ -51,10 +51,5 @@ function PostMain() {
     );
 
 }
-// [PostMain 컴포넌트]
-//  └── (1) API에서 posts 데이터를 가져옴 (useEffect + useState)
-//  └── (2) 그 데이터를 <PostList posts={posts} />로 넘김
-//             ↓
-// [PostList 컴포넌트]
-//  └── (3) props로 받은 posts를 map 돌려서 리스트 출력
+
 export default PostMain;
