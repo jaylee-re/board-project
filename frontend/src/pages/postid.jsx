@@ -7,12 +7,12 @@ import Posthead from '../components/posthead';
 
 function PostId() {
     const navigate=useNavigate();
-    const params = useParams(); 
+    const params = useParams(); //url에서 parameter가져오기
     const postId = params.postId;
 
-    const [post, setPost] = useState(null);
+    const [post, setPost] = useState(null); //상태 업데이트, [변수, 함수이름]
 
-    const handleShow = async () => {
+    const handleShow = async () => { //비동기함수
         const data = await getPostById(postId);
         setPost(data);
     }
@@ -35,7 +35,7 @@ function PostId() {
         }, []);
 
     if (post === null) {
-        return <div></div>;
+        return <div>loading..</div>;
     }
 
     return(

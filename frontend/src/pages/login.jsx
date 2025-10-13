@@ -16,13 +16,7 @@ function Login()  {
                     title="Login" 
                     onClick={()=> {navigate('/')}}
                      />
-                    {/* <GoogleLogin
-                        onSuccess={async (credentialResponse) => {
-                        const id_token = credentialResponse.credential;
-                        await axios.post("http://localhost:5000/google-login", { id_token });
-                    }}
-                    onError={() => console.log("Login Failed")}
-                    /> */}
+                    
                 </div>
             </div>
         </div>

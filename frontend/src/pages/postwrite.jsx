@@ -43,7 +43,7 @@ function PostWrite() {
             <div className="container" id='write_container'>
                 <input 
                     type="text" 
-                    style={{height:'8%', width:'100%', border:'1px solid black',marginBottom:'1%', borderRadius:'2px', padding:'5px'}}
+                    style={{height:'8%', width:'100%',  boxSizing:'border-box',border:'1px solid black',marginBottom:'1%', borderRadius:'2px', padding:'0px 10px'}}
                     placeholder="제목" 
                     value={title}
                     onChange={(event)=>{
@@ -54,7 +54,7 @@ function PostWrite() {
                 <br />
                 <textarea
                     value={content}
-                    style={{height:'90%', width:'100%', border:'1px solid black',borderRadius:'2px', padding:'5px'}}
+                    style={{height:'90%', width:'100%', boxSizing:'border-box', border:'1px solid black',borderRadius:'2px', padding:'10px'}}
                     placeholder="문의 사항을 입력하세요" 
                     onChange={(event)=>{ //타이핑 할 때마다 상태변수 업데이트
                         setContent(event.target.value);

@@ -12,8 +12,8 @@ const Header=() => {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            backgroundColor:"whitesmoke",
-            borderBlockEndColor:"black"}}>
+            backgroundColor:"white",
+            }}>
 
             <div
             style={{display:'flex', alignItems:'center'}}>

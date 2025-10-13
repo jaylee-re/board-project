@@ -3,13 +3,15 @@
     flex-direction:column;
     align-items:center;
     justify-content:center;
+    width:50vw;
+    height: 60vh;
 }
 
 .wrapper {
     margin:10px;
     padding: 20px;
-    width: calc(60vh*6/7);
-    height: 60vh;
+    width: 100%;
+    height: 100%;
     display:flex;
     flex-direction:column;
     align-items:center;

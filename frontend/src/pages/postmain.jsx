@@ -24,7 +24,7 @@ function PostMain() {
     <div className="box">
         <div className='wrapper' id='main wrapper'>
             <Posthead hideButton={true} title='1:1 문의목록' ></Posthead>
-            <div></div>
+          
 
             <br />
             <div className='container' id='main container'>
