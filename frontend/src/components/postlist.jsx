@@ -10,7 +10,7 @@ function PostList(props){ //post를 postlistitem에 props형태로 전달
 
     const columns = [
         { field: 'title', headerName: '제목', flex:3},
-        { field: 'created_at', headerName: '작성일', flex:1,
+        { field: 'created_at', headerName: '작성일', flex:2,
             renderCell: (params) => {
                 
             const date = new Date(params.value);
