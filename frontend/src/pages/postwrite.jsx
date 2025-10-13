@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import {useState} from "react";
 import { useNavigate } from "react-router-dom";
 import {createPost} from '../api'; 
 import Button from "../components/button";
@@ -8,7 +8,7 @@ import Posthead from "../components/posthead";
 
 function PostWrite() {
     const navigate = useNavigate();
-    const [post, setNewPost] = useState(null);
+    // const [post, setNewPost] = useState(null);
 
     const [title, setTitle] = useState('');
     const [content, setContent] = useState('');
@@ -23,8 +23,8 @@ function PostWrite() {
         };
         const newdata = await createPost(newPostData); 
 
-        setNewPost(newdata);
-        console.log(newdata);
+        // setNewPost(newdata);
+   
 
         const newPostId=newdata._id;
         navigate(`/posts/${newPostId}`);
