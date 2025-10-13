@@ -2,9 +2,9 @@ import { useNavigate } from 'react-router-dom';
 import "../styles/layout.css";
 import Back from "../assets/back logo.png";
 
-//?/???
 function Posthead({targetUrl, onHandleClick, hideButton=false, imgSrc=Back, title}) {
     const navigate = useNavigate();
+
     const handleUrl = onHandleClick || (() => {
         if (targetUrl) {
             navigate(targetUrl);
@@ -14,7 +14,6 @@ function Posthead({targetUrl, onHandleClick, hideButton=false, imgSrc=Back, titl
     })
 
     const IconWidth = hideButton ? '0px' : '40px'; 
-
 
     return(
         

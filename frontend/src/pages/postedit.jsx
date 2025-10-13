@@ -49,9 +49,7 @@ function PostEdit () {
                 
                 <br />  
                 <div className="container" id='edit container'>
-                    
-                    <div>
-                        <input 
+                    <input 
                         type="text" 
                         style={{height:'8%', width:'100%', boxSizing:'border-box', border:'1px solid black',marginBottom:'1%', borderRadius:'2px', padding:'0px 10px'}}
                         value={editedtitle}
@@ -62,7 +60,7 @@ function PostEdit () {
                         
                     <br />
                     <textarea
-                        style={{height:'90%', width:'100%', boxSizing:'border-box', border:'1px solid black',borderRadius:'2px', padding:'10px'}}
+                        style={{height:'90%', width:'100%',  boxSizing:'border-box', border:'1px solid black',borderRadius:'2px', padding:'10px'}}
                         value={editedcontent}
                         onChange={(event)=>{ //타이핑 할 때마다 상태변수 업데이트
                             // console.log(event);
@@ -71,7 +69,7 @@ function PostEdit () {
                             setEditedContent(event.target.value);
                         }}
                     />
-                    </div>
+                    
                 </div>
                 <br />
                 <div> 
