@@ -11,8 +11,7 @@ style={{
     alignItems:'center', 
     justifyContent:'center', 
     fontSize:'12px' }}>
-    <div style={{fontSize:'16px'}}>fax : 055-213-0000  | e-mail : codehows@codehows.com  |  © {currentYear} Codehows. All rights reserved.</div>
-   
+    <div style={{fontSize:'16px'}}>fax : 02-1234-5678  | e-mail : board@projects.com  |  © {currentYear} J Projects. All rights reserved.</div>
 </footer>
     );
 }
