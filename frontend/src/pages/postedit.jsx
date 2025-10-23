@@ -1,9 +1,10 @@
+import React from "react";
 import {useState, useEffect} from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {updatePost, getPostById} from '../api'; 
 import Button from "../components/button";
-import "../styles/layout.css";
 import Posthead from "../components/posthead";
+import "../styles/layout.css";
 
 function PostEdit () {
 

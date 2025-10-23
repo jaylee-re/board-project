@@ -1,9 +1,10 @@
+import React from "react";
 import {useState, useEffect} from 'react'
 import { useParams, useNavigate } from 'react-router-dom';
 import { getPostById,  deletePost} from '../api'; 
 import Button from '../components/button';
-import "../styles/layout.css";
 import Posthead from '../components/posthead';
+import "../styles/layout.css";
 
 function PostId() {
     const navigate=useNavigate();

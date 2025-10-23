@@ -1,3 +1,4 @@
+import React from "react";
 import { useNavigate } from 'react-router-dom';
 import "../styles/layout.css";
 import Back from "../assets/back logo.png";
@@ -17,8 +18,8 @@ function Posthead({targetUrl, onHandleClick, hideButton=false, imgSrc=Back, titl
 
     return(
         
-        <div className='posthead'
-            style={{
+        <div className="flex w-full">
+            {/* style={{
                 display:'flex',
                 flexDirection:'row',
                 alignItems:'center',
@@ -26,7 +27,7 @@ function Posthead({targetUrl, onHandleClick, hideButton=false, imgSrc=Back, titl
                 width:'100%',
                 
             
-            }} >
+            }} > */}
             <div className='logoposition' style={{display:'flex',justifyContent:'flex-start'}}>
                 {!hideButton && (
                 <img 

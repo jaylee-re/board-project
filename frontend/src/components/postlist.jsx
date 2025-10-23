@@ -1,6 +1,89 @@
+// import React from "react";
+// import "../styles/layout.css";
+// import { AgGridReact } from "ag-grid-react";
+// import "ag-grid-community/styles/ag-grid.css";
+// import "ag-grid-community/styles/ag-theme-alpine.css";
+// import { ModuleRegistry } from 'ag-grid-community';
+// import { ClientSideRowModelModule } from '@ag-grid-community/client-side-row-model';
+// import { SetFilterModule } from '@ag-grid-community/set-filter';
+// import { CsvExportModule } from '@ag-grid-community/csv-export';
+
+// // 필요한 모듈만 등록
+// ModuleRegistry.registerModules([
+//   ClientSideRowModelModule,
+//   SetFilterModule,
+//   CsvExportModule,
+// ]);
+
+
+// function PostList(props) {
+//   const { posts = [], onClickItem } = props;
+
+//   const columnDefs = [
+//     {
+//       headerName: "제목",
+//       field: "title",
+//       flex: 3,
+//     },
+//     {
+//       headerName: "작성일",
+//       field: "created_at",
+//       flex: 2,
+//       valueFormatter: ({ value }) => {
+//         const date = new Date(value);
+//         return date.toLocaleString("ko-KR", {
+//           timeZone: "Asia/Seoul",
+//           month: "2-digit",
+//           day: "2-digit",
+//           hour: "2-digit",
+//           minute: "2-digit",
+//         });
+//       },
+//     },
+//   ];
+
+//   return (
+//     <div className="ag-theme-alpine" style={{ height: "100%", width: "100%" }}>
+//       <AgGridReact
+//         rowData={posts}
+//         columnDefs={columnDefs}
+//         pagination={true}
+//         paginationPageSize={8}
+//         domLayout="autoHeight"
+//         onRowClicked={(event) => onClickItem(event.data)}
+//         suppressCellFocus={true} // 셀 포커스 제거
+//       />
+//     </div>
+//   );
+// }
+
+// export default PostList;
+
+
+// ✅ 주요 변경 사항 설명
+// 항목	설명
+// DataGrid → AgGridReact	MUI 컴포넌트에서 AG Grid 컴포넌트로 전환
+// columns → columnDefs	컬럼 정의 방식 이름이 다름
+// rowData	rows 대신 AG Grid에서는 rowData 사용
+// valueFormatter	날짜 포맷을 renderCell 대신 valueFormatter로 처리
+// onRowClick → onRowClicked	이벤트 이름이 다름
+// getRowId	따로 지정하지 않아도 _id 필드가 자동으로 ID로 사용됨 (필요 시 getRowId 설정 가능)
+// 스타일	className="ag-theme-alpine"으로 테마 지정 필요
+// ✅ 추가 팁
+
+// 선택 효과를 넣고 싶다면 rowSelection="single"을 추가하세요.
+
+// 행 hover 시 커서 변경은 CSS로 직접 처리:
+
+// .ag-theme-alpine .ag-row:hover {
+//   cursor: pointer;
+// }
+
+
+// 행 클릭 외 다른 액션을 넣고 싶다면 onCellClicked, onCellDoubleClicked 등 다양한 이벤트 지원
+
+// //MUI datagrid
 import React from "react";
-import styled from "styled-components";
-import PostListItem from "./postlistitem";
 import "../styles/layout.css";
 import { DataGrid } from '@mui/x-data-grid';
 

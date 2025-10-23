@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   font-family: pretendard, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -25,28 +29,6 @@ main {
 }
    
 
-
-button {
-  padding:8px 16px;
-  margin-right: 10px;
-  font-size:16px;
-  font-weight: bold;
-  background-color: #00b4d8;
-  border-width:2px;
-  border : 1px solid white;
-  color : white;
-  cursor:pointer;
-  border-radius: 8px;
-  font-family: inherit;
-  transition: border-color 0.25s;
-}
-button:hover {
-  background-color: lightgrey;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
 
 input, textarea {
   font-family: inherit;

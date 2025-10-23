@@ -1,4 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* @layer components {
+  .wrapper {
+    @apply m-2 p-5 w-full h-full flex flex-col items-center justify-center rounded-lg bg-white border border-lightgray;
+  }
+
+  .container {
+    @apply w-[80%] h-[80%] p-7 m-0 bg-white text-black border border-lightgray rounded-lg;
+  }
+
+  .box {
+    @apply flex flex-col items-center justify-center w-[50vw] h-[60vh];
+  }
+} */
+
+
+/* layout.css 또는 index.css */
+.wrapper {
+  @apply m-2 p-5 w-full h-full flex flex-col items-center justify-center rounded-lg bg-white border border-gray-300;
+}
+
+.container {
+  @apply w-[80%] h-[80%] p-7 m-0 bg-white text-black border border-gray-300 rounded-lg;
+}
+
 .box {
+  @apply flex flex-col items-center justify-center w-[50vw] h-[60vh];
+} 
+
+
+
+/* .box {
     display:flex;
     flex-direction:column;
     align-items:center;
@@ -30,4 +64,4 @@
     color:black;
     border: 1px solid lightgrey;
     border-radius: 10px;
- }
+ } */
